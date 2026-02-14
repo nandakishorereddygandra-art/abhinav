@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: url('yourphoto.jpg') no-repeat center center/cover;
+  color: white;
+  overflow-x: hidden;
+}
+
+.overlay {
+  background: rgba(199, 15, 153, 0.45);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 30px;
+  animation: pop 1s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+  max-width: 1000px;
+}
+
+.media-container img,
+.media-container video {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+  border: 5px solid rgba(255,77,109,0.6);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,77,109,0.6);
+  background: rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background-color: gray;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.burst-heart {
+  position: fixed;
+  font-size: 30px;
+  pointer-events: none;
+  animation: burst 0.8s ease-out forwards;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -200%) scale(6); opacity: 0; }
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-110vh); }
+}
+
+@media (max-width: 768px) {
+  .media-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .media-container { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+  <h1>Will You Be My Valentine? ❤️</h1>
+
+  <div class="media-container">
+    <img src="photos/Beige and Green Aesthetic Couple Camping Photo Collage.png">
+    <img src="photos/Beige Minimalist Romantic Couple Instagram Post.png">
+    <img src="photos/Brown Aesthetic Quote Happy With You Photo Collage.png">
+    <img src="photos/Neutral Elegant Collage Couple Photo Wallpaper  - Copy.png">
+    <img src="photos/Red and White Modern Happy Valentine's Day Instagram Story.png">
+    <video autoplay loop muted playsinline>
+      <source src="photos/Grey Red Simple Minimalist Romantic Couple Greeting Happy Valentine Instagram Story.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <button class="yes" onclick="yesClicked()">YES ❤️</button>
+  <button class="no" onclick="noClicked(this)">NO 😜</button>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="audio/music.mp3.mpeg" type="audio/mpeg">
+  </audio>
+
+</div>
+
+<script>
+const audio = document.getElementById("bgMusic");
+let yesScale = 1;
+window.addEventListener("load", () => {
+  audio.play().catch(() => {
+    console.log("Autoplay blocked until interaction");
+  });
+});
+
+
+setInterval(() => {
+  localStorage.setItem("musicTime", audio.currentTime);
+}, 500);
+
+function yesClicked() {
+  const button = document.querySelector(".yes");
+  const rect = button.getBoundingClientRect();
+
+  const heart = document.createElement("div");
+  heart.className = "burst-heart";
+  heart.innerHTML = "❤️";
+
+  heart.style.left = rect.left + rect.width / 2 + "px";
+  heart.style.top = rect.top + rect.height / 2 + "px";
+
+  document.body.appendChild(heart);
+
+  localStorage.setItem("musicPlaying", "true");
+  localStorage.setItem("musicTime", audio.currentTime);
+
+  setTimeout(() => {
+    window.location.href = "love.html";
+  }, 800);
+}
+
+function noClicked(button) {
+
+ 
+  button.style.position = "fixed";
+  button.style.top = Math.random() * (window.innerHeight - 60) + "px";
+  button.style.left = Math.random() * (window.innerWidth - 120) + "px";
+
+ 
+  yesScale += 2;
+  const yesButton = document.querySelector(".yes");
+  yesButton.style.transform = "scale(" + yesScale + ")";
+}
+
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 600);
+</script>
+
+</body>
+</html>
+
+
+
+
+
